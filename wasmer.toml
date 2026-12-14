@@ -1,0 +1,6 @@
+[dependencies]
+"php/php" = "^8.3"
+
+[command.run]
+runner = "wcgi"
+command = "php -S 0.0.0.0:8080 -t backend/public backend/server.php"
