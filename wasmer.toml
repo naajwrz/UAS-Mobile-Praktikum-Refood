@@ -1,5 +1,6 @@
 [dependencies]
 "php/php" = "^8.3"
+"composer/composer" = "^2"
 
 [command.run]
 runner = "wcgi"
