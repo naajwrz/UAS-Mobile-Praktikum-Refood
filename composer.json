@@ -1,0 +1,11 @@
+{
+  "name": "refood/monorepo-root",
+  "require": {
+    "php": "^8.3"
+  },
+  "scripts": {
+    "post-install-cmd": [
+      "composer install --working-dir=backend --no-dev --optimize-autoloader"
+    ]
+  }
+}
