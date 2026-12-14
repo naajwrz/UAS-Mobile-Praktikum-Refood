@@ -1,7 +1,14 @@
 [dependencies]
-"php/php" = "^8.3"
+"php/php" = "=8.3.4"
 "composer/composer" = "^2"
 
-[command.run]
-runner = "wcgi"
-command = "php -S 0.0.0.0:8080 -t backend/public"
+[fs]
+"/app" = "."
+
+[[command]]
+name = "run"
+module = "php/php:php"
+runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["-t", "/app/backend/public", "-S", "localhost:8080"]
