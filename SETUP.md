@@ -45,7 +45,7 @@ flutter pub get
 flutter run -d windows
 ```
 
-Login sebagai pembeli dan cek katalog. Windows dan mode web memakai `http://127.0.0.1:8000/api` secara bawaan. Untuk menjalankan di browser, gunakan `flutter run -d chrome`.
+Login sebagai pembeli dan cek katalog. Aplikasi memakai API Wasmer `https://uas-mobile-praktikum-refood.wasmer.app/api` secara bawaan. Untuk menjalankan dengan API lokal di Windows atau web, gunakan `flutter run -d windows --dart-define=API_BASE_URL=http://127.0.0.1:8000/api` atau `flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8000/api`.
 
 ## 3. Jalankan di emulator Android
 
@@ -58,7 +58,7 @@ flutter devices
 flutter run -d emulator-5554
 ```
 
-Gunakan ID yang ditampilkan `flutter devices` jika berbeda. Sesuaikan `ANDROID_HOME` jika Android Studio menyimpan SDK di lokasi lain. Emulator memakai `http://10.0.2.2:8000/api` secara bawaan. [Panduan Android Flutter](https://docs.flutter.dev/platform-integration/android/setup) dan [alamat jaringan emulator Android](https://developer.android.com/studio/run/emulator-networking-address).
+Gunakan ID yang ditampilkan `flutter devices` jika berbeda. Sesuaikan `ANDROID_HOME` jika Android Studio menyimpan SDK di lokasi lain. Aplikasi memakai API Wasmer secara bawaan. Untuk API lokal, tambahkan `--dart-define=API_BASE_URL=http://10.0.2.2:8000/api` pada `flutter run`. [Panduan Android Flutter](https://docs.flutter.dev/platform-integration/android/setup) dan [alamat jaringan emulator Android](https://developer.android.com/studio/run/emulator-networking-address).
 
 Jika `flutter devices` menampilkan emulator sebagai `offline` setelah Quick Boot, gunakan **Cold Boot** di Device Manager dan tunggu Android selesai menyala. [Pemecahan masalah emulator](https://developer.android.com/studio/run/emulator-troubleshooting).
 
@@ -73,7 +73,7 @@ Untuk membuat ulang APK dari folder `refood/`, jalankan `flutter build apk --deb
 3. Jalankan `ipconfig` pada laptop dan catat alamat IPv4 dari adaptor Wi-Fi.
 4. Di layar masuk ReFood, ketuk **Alamat server**, masukkan `http://IP-LAPTOP:8000/api` dengan alamat IPv4 tadi, lalu ketuk **Simpan**. Coba dengan akun demo di atas.
 
-Menu **Alamat server** tersedia dalam build debug Android. Alamat disimpan di perangkat. Pada emulator, alamat bawaan sudah mengarah ke `http://10.0.2.2:8000/api`.
+Menu **Alamat server** tersedia dalam build debug Android. Alamat disimpan di perangkat; alamat bawaan mengarah ke API Wasmer.
 
 ## Database lama dan pengujian
 

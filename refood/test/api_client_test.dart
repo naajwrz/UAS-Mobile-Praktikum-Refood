@@ -1,11 +1,19 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:refood/app/core/constants/api_constants.dart';
 import 'package:refood/app/core/network/api_client.dart';
 import 'package:refood/app/core/storage/token_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('uses the Wasmer API base URL with the API prefix by default', () {
+    expect(
+      ApiConstants.baseUrl,
+      'https://uas-mobile-praktikum-refood.wasmer.app/api',
+    );
+  });
 
   test('normalizes server URL with an optional API path', () {
     expect(

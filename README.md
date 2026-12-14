@@ -41,7 +41,7 @@ flutter pub get
 flutter run -d windows
 ```
 
-Aplikasi Windows memakai alamat API `http://127.0.0.1:8000/api`. Masuk dengan salah satu akun di bawah untuk mencoba aplikasi.
+Aplikasi memakai API Wasmer `https://uas-mobile-praktikum-refood.wasmer.app/api` secara bawaan. Untuk menjalankan API lokal, tambahkan `--dart-define=API_BASE_URL=http://127.0.0.1:8000/api` pada `flutter run`. Masuk dengan salah satu akun di bawah untuk mencoba aplikasi.
 
 ## Jalankan di emulator Android
 
@@ -52,7 +52,7 @@ flutter devices
 flutter run -d emulator-5554
 ```
 
-Ganti `emulator-5554` dengan ID yang muncul di `flutter devices`. Aplikasi di emulator memakai alamat API `http://10.0.2.2:8000/api` dan mengakses database yang sama dengan aplikasi Windows.
+Ganti `emulator-5554` dengan ID yang muncul di `flutter devices`. Aplikasi di emulator memakai API Wasmer secara bawaan. Untuk API lokal, gunakan `flutter run -d emulator-5554 --dart-define=API_BASE_URL=http://10.0.2.2:8000/api`.
 
 Lihat [panduan setup lengkap](SETUP.md) untuk penggunaan `composer.phar`, konfigurasi Android SDK, dan langkah saat emulator muncul sebagai `offline`.
 
